@@ -802,7 +802,3 @@ body{background:var(--ivory);color:var(--ink)}
 
 /* Startseite heller: Schleier über dem Titelbild abgeschwächt */
 .stage::before{background:radial-gradient(ellipse 55% 32% at 50% 40%,rgba(8,12,14,.28),rgba(8,12,14,0) 75%),linear-gradient(180deg,rgba(8,12,14,.28),rgba(8,12,14,.08) 45%,rgba(8,12,14,.34))!important}
-
-/* „über“ vor 50 % */
-.stage-offer-pct small{display:block;font:italic 400 .42em/1 var(--brand);letter-spacing:.04em;margin:0 0 4px;text-align:center;opacity:.9}
-.reason b small,.card b small{font-size:.42em;font-style:italic;vertical-align:.55em;margin-right:.1em}
