@@ -180,6 +180,16 @@
       for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === best);
     };
     row.addEventListener('scroll', upd, { passive: true });
+    // von selbst weiterdrehen (nur Handy), anhalten sobald jemand selbst wischt
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stop = false, cur = 0;
+    var go = function (n) { var c = row.children[n]; if (c) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); };
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { row.addEventListener(ev, function () { stop = true; }, { passive: true }); });
+    if (!reduce) setInterval(function () {
+      if (stop || window.innerWidth > 759 || document.hidden) return;
+      var r = row.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+      cur = (cur + 1) % row.children.length; go(cur);
+    }, 3500);
     for (var j = 0; j < dots.length; j++) (function (n) { dots[n].addEventListener('click', function () { var c = row.children[n]; row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }); })(j);
     upd();
   })(mdl[q]);

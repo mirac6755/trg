@@ -874,3 +874,5 @@ body{background:var(--ivory);color:var(--ink)}
   .models-dots span.on{background:var(--gold);transform:scale(1.25)}
   .models-hint{display:block;text-align:center;margin:8px 0 0;font-size:12.5px;letter-spacing:.06em;color:var(--ink-2)}
 }
+.models-choose{margin:clamp(22px,3vw,30px) 0 0;font:italic 400 clamp(22px,2.6vw,28px)/1.2 "Playfair Display",Georgia,serif;color:var(--gold-dark);text-align:center}
+.models-hint{display:none!important}
