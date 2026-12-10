@@ -932,3 +932,6 @@ body{background:var(--ivory);color:var(--ink)}
 /* „Mehr erfahren“ aufgeklappt: gold gefüllt; zugeklappt: nur Rand */
 .btn.models-more[aria-expanded="true"]{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
 @media (hover:none){.btn.models-more[aria-expanded="false"]:hover{background:transparent!important;color:var(--gold-dark)!important}}
+/* Tabellenkopf: Üblich blau, Spezial/Standard gold */
+.mhead span:nth-child(2){color:var(--head)!important}
+.mhead span:nth-child(3),.mhead span:nth-child(4){color:var(--gold-dark)!important}
