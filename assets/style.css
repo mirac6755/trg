@@ -853,3 +853,8 @@ body{background:var(--ivory);color:var(--ink)}
 .model-list li{display:grid;grid-template-columns:20px 1fr 20px;align-items:center;text-align:center}
 .model-list li::before{margin-top:0}
 .model-list li::after{content:""}
+/* Vorteile linksbündig */
+.model-list{width:100%;justify-items:stretch}
+.model-list li{display:grid;grid-template-columns:20px 1fr;align-items:start;text-align:left}
+.model-list li::before{margin-top:1px}
+.model-list li::after{content:none}
