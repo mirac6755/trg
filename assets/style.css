@@ -929,3 +929,6 @@ body{background:var(--ivory);color:var(--ink)}
 /* „Mehr erfahren“: nur goldener Rand */
 .btn.models-more{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold-dark)!important}
 .btn.models-more:hover{background:var(--gold)!important;color:#fff!important}
+/* „Mehr erfahren“ aufgeklappt: gold gefüllt; zugeklappt: nur Rand */
+.btn.models-more[aria-expanded="true"]{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
+@media (hover:none){.btn.models-more[aria-expanded="false"]:hover{background:transparent!important;color:var(--gold-dark)!important}}
