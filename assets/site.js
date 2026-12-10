@@ -169,29 +169,15 @@
   })(mc[k]);
 
 
-  /* ---------- Handy: Modellkarten zum Wischen, Punkte unten ---------- */
+  /* ---------- Handy: Modellkarten laufen durchgehend von links nach rechts (Endlos-Band) ---------- */
   var mdl = document.querySelectorAll('.models');
   for (var q = 0; q < mdl.length; q++) (function (row) {
-    var dots = row.parentNode.querySelectorAll('.models-dots span');
-    if (!dots.length) return;
-    var upd = function () {
-      var cards = row.children, mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
-      for (var i = 0; i < cards.length; i++) { var c = cards[i].offsetLeft + cards[i].offsetWidth / 2, d = Math.abs(c - mid); if (d < bd) { bd = d; best = i; } }
-      for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === best);
-    };
-    row.addEventListener('scroll', upd, { passive: true });
-    // Dauerschleife: von selbst weiterdrehen (nur Handy). Nach eigenem Wischen kurz pausieren, dann weiter.
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pauseUntil = 0;
-    var go = function (n) { var c = row.children[n]; if (c) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); };
-    var current = function () { var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9; for (var i = 0; i < row.children.length; i++) { var c = row.children[i], d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } } return best; };
-    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { row.addEventListener(ev, function () { pauseUntil = Date.now() + 6000; }, { passive: true }); });
-    if (!reduce) setInterval(function () {
-      if (window.innerWidth > 759 || document.hidden || Date.now() < pauseUntil) return;
-      go((current() + 1) % row.children.length);
-    }, 3000);
-    for (var j = 0; j < dots.length; j++) (function (n) { dots[n].addEventListener('click', function () { var c = row.children[n]; row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }); })(j);
-    upd();
+    var track = document.createElement('div');
+    track.className = 'models-track';
+    var cards = Array.prototype.slice.call(row.children);
+    cards.forEach(function (c) { track.appendChild(c); });
+    cards.forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('is-clone'); track.appendChild(k); });
+    row.appendChild(track);
   })(mdl[q]);
 
   var y = document.querySelectorAll('[data-year]');
