@@ -859,3 +859,6 @@ body{background:var(--ivory);color:var(--ink)}
 .model-list li::before{margin-top:1px}
 .model-list li::after{content:none}
 .msaverow span,.msaverow span:first-child{font-weight:900!important;font-size:1.2em}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-italic.woff2) format("woff2")}
+.msaverow span,.msaverow span:first-child{font-family:"Playfair Display",Georgia,serif!important;font-style:italic;font-weight:700!important;font-size:1.15em}
+.msaverow span{font-variant-numeric:lining-nums}
