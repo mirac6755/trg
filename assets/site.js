@@ -169,16 +169,7 @@
   })(mc[k]);
 
 
-  /* ---------- Handy: Modellkarten laufen durchgehend von links nach rechts (Endlos-Band) ---------- */
-  var mdl = document.querySelectorAll('.models');
-  for (var q = 0; q < mdl.length; q++) (function (row) {
-    var track = document.createElement('div');
-    track.className = 'models-track';
-    var cards = Array.prototype.slice.call(row.children);
-    cards.forEach(function (c) { track.appendChild(c); });
-    cards.forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('is-clone'); track.appendChild(k); });
-    row.appendChild(track);
-  })(mdl[q]);
+
 
   var y = document.querySelectorAll('[data-year]');
   for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();

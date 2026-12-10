@@ -889,3 +889,20 @@ body{background:var(--ivory);color:var(--ink)}
   @keyframes models-run{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 }
 @media (max-width:759px) and (prefers-reduced-motion:reduce){.models-track{animation-duration:60s}}
+
+/* Handy: beide Modelle nebeneinander zum Vergleich (kein Laufband) */
+@media (max-width:759px){
+  .models{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;overflow:visible!important;margin:0!important;padding:0!important}
+  .models-track{display:contents;animation:none}
+  .model.is-clone{display:none}
+  .model{width:auto;margin:0;padding:18px 12px 16px}
+  .model-tag{font-size:9.5px;letter-spacing:.1em}
+  .model-name{font-size:16px;margin-top:6px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+  .model-pct{font-size:34px;margin:8px 0 4px}
+  .model-who{font-size:12.5px;line-height:1.35;padding-bottom:12px}
+  .model-list{gap:9px;padding-top:12px}
+  .model-list li{font-size:12.5px;line-height:1.35;grid-template-columns:15px 1fr;gap:7px}
+  .model-list li::before{width:15px;height:15px;flex-basis:15px;background-size:15px}
+}
+@media (max-width:759px){.model-who{min-height:3.4em;display:flex;align-items:flex-start;justify-content:center}.model-who strong{margin-left:.25em}}
+@media (max-width:759px){.model-who{display:block;min-height:3.6em}.model-who strong{margin-left:0}}
