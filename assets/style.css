@@ -939,3 +939,4 @@ body{background:var(--ivory);color:var(--ink)}
 .model-who strong{font-weight:400!important;color:inherit!important;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .model-who strong{text-decoration-color:var(--head)!important}
 .model-who strong{text-decoration-thickness:1px!important;text-underline-offset:3px!important}
+.model-list li{font-weight:400!important;color:var(--ink-2)!important}
