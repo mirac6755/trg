@@ -23,8 +23,8 @@
 <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261163">
-<script src="assets/site.js?v=20261163" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=20261164">
+<script src="assets/site.js?v=20261164" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -61,7 +61,34 @@
   <div class="wrap">
     <div class="head head--center">
       <h2 class="h2" id="calc-t">Halbe Provision. <em>Volle Leistung.</em></h2>
-      <p class="lead">Wo andere Maklerhäuser bis zu 7,14 % Gesamtprovision verlangen, arbeiten wir schlank, digital und persönlich – und berechnen nur die <strong class="hl">Hälfte</strong>.</p>
+      <p class="lead">Wo andere Maklerhäuser bis zu 7,14 % Gesamtprovision verlangen, arbeiten wir schlank, digital und persönlich – und berechnen nur die <strong class="hl">Hälfte</strong>. Sie wählen das Modell, das zu Ihnen passt.</p>
+    </div>
+  </div>
+
+  <div class="wrap wrap--models">
+    <div class="models">
+      <article class="model">
+        <span class="model-tag">Modell 1 · Provisionsfreie Vermarktung</span>
+        <b class="model-pct">2,975 %</b>
+        <p class="model-who">zahlt nur der Verkäufer – <strong>Käufer 0 %</strong></p>
+        <ul class="model-list"><li>Für Käufer besonders attraktiv</li><li>Oft schnellerer Verkauf</li><li>58 % unter der üblichen Gesamtprovision</li></ul>
+      </article>
+      <article class="model">
+        <span class="model-tag">Modell 2 · Geteilt</span>
+        <b class="model-pct">1,785 %</b>
+        <p class="model-who">je Verkäufer <strong>und</strong> Käufer</p>
+        <ul class="model-list"><li>Geringste Kosten für den Verkäufer</li><li>Fair geteilt nach § 656c BGB</li><li>Genau die Hälfte der üblichen 7,14 %</li></ul>
+      </article>
+    </div>
+    <div class="mcalc" data-mcalc>
+      <label class="mcalc-in"><span>Kaufpreis</span><input type="range" min="100000" max="1500000" step="10000" value="400000" aria-label="Kaufpreis"><output data-o="price">400.000 €</output></label>
+      <div class="mcalc-table" role="table">
+        <div class="mrow mhead" role="row"><span role="columnheader"></span><span role="columnheader">Üblich</span><span role="columnheader">Modell 1</span><span role="columnheader">Modell 2</span></div>
+        <div class="mrow" role="row"><span role="rowheader">Verkäufer</span><span data-o="u">–</span><span data-o="a">–</span><span data-o="b">–</span></div>
+        <div class="mrow" role="row"><span role="rowheader">Käufer</span><span data-o="u">–</span><span data-o="a0">0 €</span><span data-o="b">–</span></div>
+        <div class="mrow mtotal" role="row"><span role="rowheader">Gesamt</span><span data-o="ut">–</span><span data-o="a">–</span><span data-o="bt">–</span></div>
+      </div>
+      <p class="mcalc-note">Alle Angaben inkl. 19 % MwSt. Übliche Provision in der Region: je 3,57 % für Verkäufer und Käufer.</p>
     </div>
   </div>
 </section>

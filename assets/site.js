@@ -152,6 +152,21 @@
   window.addEventListener('scroll', scrolled, { passive: true });
   scrolled();
 
+
+  /* ---------- Rechner: zwei Provisionsmodelle ---------- */
+  var mc = document.querySelectorAll('[data-mcalc]');
+  for (var k = 0; k < mc.length; k++) (function (box) {
+    var r = box.querySelector('input[type=range]');
+    var fmt = function (v) { return Math.round(v).toLocaleString('de-DE') + ' €'; };
+    var set = function (key, val) { var els = box.querySelectorAll('[data-o="' + key + '"]'); for (var i = 0; i < els.length; i++) els[i].textContent = val; };
+    var upd = function () {
+      var p = Number(r.value);
+      set('price', fmt(p)); set('u', fmt(p * 0.0357)); set('ut', fmt(p * 0.0714));
+      set('a', fmt(p * 0.02975)); set('a0', '0 €'); set('b', fmt(p * 0.01785)); set('bt', fmt(p * 0.0357));
+    };
+    r.addEventListener('input', upd); upd();
+  })(mc[k]);
+
   var y = document.querySelectorAll('[data-year]');
   for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();
 
