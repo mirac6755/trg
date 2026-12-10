@@ -926,3 +926,6 @@ body{background:var(--ivory);color:var(--ink)}
   .model-list li{font-size:15px;grid-template-columns:20px 1fr;gap:10px}
   .model-list li::before{width:20px;height:20px;flex-basis:20px;background-size:20px}
 }
+/* „Mehr erfahren“: nur goldener Rand */
+.btn.models-more{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold-dark)!important}
+.btn.models-more:hover{background:var(--gold)!important;color:#fff!important}
