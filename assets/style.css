@@ -876,3 +876,4 @@ body{background:var(--ivory);color:var(--ink)}
 }
 .models-choose{margin:clamp(22px,3vw,30px) 0 0;font:italic 400 clamp(22px,2.6vw,28px)/1.2 "Playfair Display",Georgia,serif;color:var(--gold-dark);text-align:center}
 .models-hint{display:none!important}
+.models-choose{color:var(--ink)}
