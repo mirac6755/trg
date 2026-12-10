@@ -858,3 +858,4 @@ body{background:var(--ivory);color:var(--ink)}
 .model-list li{display:grid;grid-template-columns:20px 1fr;align-items:start;text-align:left}
 .model-list li::before{margin-top:1px}
 .model-list li::after{content:none}
+.msaverow span,.msaverow span:first-child{font-weight:900!important;font-size:1.2em}
