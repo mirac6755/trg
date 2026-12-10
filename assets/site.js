@@ -171,6 +171,21 @@
 
 
 
+
+  /* ---------- Modelle: erst auf Klick „Mehr erfahren" einblenden ---------- */
+  var mores = document.querySelectorAll('.models-more');
+  for (var mi = 0; mi < mores.length; mi++) (function (btn) {
+    var box = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!box) return;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Weniger anzeigen' : 'Mehr erfahren';
+      if (open) { box.hidden = false; box.classList.remove('is-open'); void box.offsetWidth; box.classList.add('is-open'); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else { box.hidden = true; btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  })(mores[mi]);
+
   var y = document.querySelectorAll('[data-year]');
   for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();
 

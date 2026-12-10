@@ -906,3 +906,23 @@ body{background:var(--ivory);color:var(--ink)}
 }
 @media (max-width:759px){.model-who{min-height:3.4em;display:flex;align-items:flex-start;justify-content:center}.model-who strong{margin-left:.25em}}
 @media (max-width:759px){.model-who{display:block;min-height:3.6em}.model-who strong{margin-left:0}}
+
+/* Modelle erst nach „Mehr erfahren“ */
+.models-more{margin:22px auto 0;display:inline-flex}
+.head--center .models-more{justify-self:center}
+.wrap--models[hidden]{display:none}
+.wrap--models.is-open{animation:models-in .5s ease both}
+@keyframes models-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap--models{scroll-margin-top:calc(var(--head-h,90px) + 16px)}
+/* Handy: nach „Mehr erfahren“ Karten groß untereinander */
+@media (max-width:759px){
+  .models{grid-template-columns:1fr!important;gap:14px}
+  .model{padding:28px 24px 24px}
+  .model-tag{font-size:12px;letter-spacing:.16em}
+  .model-name{font-size:22px;min-height:0}
+  .model-pct{font-size:52px;margin:10px 0 6px}
+  .model-who{font-size:15px;min-height:0;padding-bottom:16px}
+  .model-list{gap:11px;padding-top:16px}
+  .model-list li{font-size:15px;grid-template-columns:20px 1fr;gap:10px}
+  .model-list li::before{width:20px;height:20px;flex-basis:20px;background-size:20px}
+}
