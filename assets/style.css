@@ -935,3 +935,5 @@ body{background:var(--ivory);color:var(--ink)}
 /* Tabellenkopf: Üblich blau, Spezial/Standard gold */
 .mhead span:nth-child(2){color:var(--head)!important}
 .mhead span:nth-child(3),.mhead span:nth-child(4){color:var(--gold-dark)!important}
+/* „Käufer 0 %“ und „und“: nicht fett, goldene Unterstreichung */
+.model-who strong{font-weight:400!important;color:inherit!important;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1.5px;text-underline-offset:4px}
