@@ -180,16 +180,16 @@
       for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === best);
     };
     row.addEventListener('scroll', upd, { passive: true });
-    // von selbst weiterdrehen (nur Handy), anhalten sobald jemand selbst wischt
+    // Dauerschleife: von selbst weiterdrehen (nur Handy). Nach eigenem Wischen kurz pausieren, dann weiter.
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var stop = false, cur = 0;
+    var pauseUntil = 0;
     var go = function (n) { var c = row.children[n]; if (c) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); };
-    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { row.addEventListener(ev, function () { stop = true; }, { passive: true }); });
+    var current = function () { var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9; for (var i = 0; i < row.children.length; i++) { var c = row.children[i], d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } } return best; };
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { row.addEventListener(ev, function () { pauseUntil = Date.now() + 6000; }, { passive: true }); });
     if (!reduce) setInterval(function () {
-      if (stop || window.innerWidth > 759 || document.hidden) return;
-      var r = row.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-      cur = (cur + 1) % row.children.length; go(cur);
-    }, 3500);
+      if (window.innerWidth > 759 || document.hidden || Date.now() < pauseUntil) return;
+      go((current() + 1) % row.children.length);
+    }, 3000);
     for (var j = 0; j < dots.length; j++) (function (n) { dots[n].addEventListener('click', function () { var c = row.children[n]; row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }); })(j);
     upd();
   })(mdl[q]);
