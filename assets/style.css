@@ -848,3 +848,8 @@ body{background:var(--ivory);color:var(--ink)}
 .model-list li{display:flex;font-size:15.5px}
 .model::after{content:none}
 .model-who{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:0}
+/* Häkchen in einer Linie, Text mittig */
+.model-list{width:100%;justify-items:stretch}
+.model-list li{display:grid;grid-template-columns:20px 1fr 20px;align-items:center;text-align:center}
+.model-list li::before{margin-top:0}
+.model-list li::after{content:""}
