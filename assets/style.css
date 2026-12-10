@@ -827,3 +827,9 @@ body{background:var(--ivory);color:var(--ink)}
 .mcalc-note{margin:14px 0 0;font-size:12.5px;color:var(--ink-2)}
 @media (max-width:520px){.mcalc{padding:20px 14px}.mrow{font-size:13.5px;grid-template-columns:.95fr 1fr 1fr 1fr;gap:4px}.mcalc-in{grid-template-columns:1fr auto}.mcalc-in span{grid-column:1/-1}}
 @media (max-width:520px){.mcalc-in{grid-template-columns:1fr}.mcalc-in output{text-align:left;min-width:0;font-size:24px}.mhead{font-size:9.5px;letter-spacing:.06em}}
+.msave{display:grid;gap:12px;margin-top:20px}
+@media (min-width:640px){.msave{grid-template-columns:1fr 1fr}}
+.msave-box{background:var(--head);color:#fff;padding:18px 20px;text-align:center;display:grid;gap:6px}
+.msave-box span{font:500 11.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.msave-box b{font:italic 400 clamp(32px,4vw,40px)/1.05 var(--display);color:#fff}
+.msave-box small{font-size:13px;color:rgba(255,255,255,.8)}

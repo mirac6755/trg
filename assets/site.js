@@ -163,6 +163,7 @@
       var p = Number(r.value);
       set('price', fmt(p)); set('u', fmt(p * 0.0357)); set('ut', fmt(p * 0.0714));
       set('a', fmt(p * 0.02975)); set('a0', '0 €'); set('b', fmt(p * 0.01785)); set('bt', fmt(p * 0.0357));
+      set('sa', fmt(Math.round(p * 0.0714) - Math.round(p * 0.02975))); set('sb', fmt(Math.round(p * 0.0714) - Math.round(p * 0.0357)));
     };
     r.addEventListener('input', upd); upd();
   })(mc[k]);
