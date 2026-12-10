@@ -862,3 +862,15 @@ body{background:var(--ivory);color:var(--ink)}
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-italic.woff2) format("woff2")}
 .msaverow span,.msaverow span:first-child{font-family:"Playfair Display",Georgia,serif!important;font-style:italic;font-weight:700!important;font-size:1.15em}
 .msaverow span{font-variant-numeric:lining-nums}
+
+/* Handy: Modellkarten als Wisch-Karussell */
+.models-dots,.models-hint{display:none}
+@media (max-width:759px){
+  .models{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1 * var(--gutter,20px));padding:4px var(--gutter,20px) 18px;scroll-padding:0 var(--gutter,20px)}
+  .models::-webkit-scrollbar{display:none}
+  .model{flex:0 0 86%;scroll-snap-align:center}
+  .models-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .models-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .25s,transform .25s;cursor:pointer}
+  .models-dots span.on{background:var(--gold);transform:scale(1.25)}
+  .models-hint{display:block;text-align:center;margin:8px 0 0;font-size:12.5px;letter-spacing:.06em;color:var(--ink-2)}
+}

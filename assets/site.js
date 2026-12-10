@@ -168,6 +168,22 @@
     r.addEventListener('input', upd); upd();
   })(mc[k]);
 
+
+  /* ---------- Handy: Modellkarten zum Wischen, Punkte unten ---------- */
+  var mdl = document.querySelectorAll('.models');
+  for (var q = 0; q < mdl.length; q++) (function (row) {
+    var dots = row.parentNode.querySelectorAll('.models-dots span');
+    if (!dots.length) return;
+    var upd = function () {
+      var cards = row.children, mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
+      for (var i = 0; i < cards.length; i++) { var c = cards[i].offsetLeft + cards[i].offsetWidth / 2, d = Math.abs(c - mid); if (d < bd) { bd = d; best = i; } }
+      for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === best);
+    };
+    row.addEventListener('scroll', upd, { passive: true });
+    for (var j = 0; j < dots.length; j++) (function (n) { dots[n].addEventListener('click', function () { var c = row.children[n]; row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }); })(j);
+    upd();
+  })(mdl[q]);
+
   var y = document.querySelectorAll('[data-year]');
   for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();
 
