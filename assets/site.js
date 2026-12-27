@@ -6,7 +6,7 @@
   // Google-Analytics-4-Mess-ID eintragen (z. B. "G-AB12CD34EF"). Solange leer, wird nichts geladen.
   var GA_ID = '';
   var KEY = 'trg-consent-v1';
-  var MAP_SRC = 'https://www.google.com/maps?q=Kolpingstra%C3%9Fe+4,+68165+Mannheim&z=15&output=embed';
+  var MAP_SRC = 'https://www.google.com/maps?q=Hans-Warsch-Stra%C3%9Fe+19,+67071+Ludwigshafen+am+Rhein&z=15&output=embed';
 
   /* ---------- Menü ---------- */
   var btn = document.querySelector('.menu-btn');
@@ -217,7 +217,7 @@
       if (boxes[i].querySelector('iframe')) continue;
       var f = document.createElement('iframe');
       f.src = MAP_SRC;
-      f.title = 'Karte: Kolpingstraße 4, 68165 Mannheim';
+      f.title = 'Karte: Hans-Warsch-Straße 19, 67071 Ludwigshafen am Rhein';
       f.loading = 'lazy';
       f.referrerPolicy = 'no-referrer-when-downgrade';
       boxes[i].innerHTML = '';
