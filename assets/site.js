@@ -186,6 +186,21 @@
     });
   })(mores[mi]);
 
+
+  /* ---------- Schneller Seitenwechsel: Seite schon beim Antippen/Überfahren vorladen ---------- */
+  var pre = {};
+  var vorladen = function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    var h = a.getAttribute('href');
+    if (!h || /^(https?:|mailto:|tel:|#|javascript:)/.test(h)) return;
+    var url = h.split('#')[0]; if (!url || pre[url]) return;
+    pre[url] = 1;
+    var l = document.createElement('link'); l.rel = 'prefetch'; l.href = url; document.head.appendChild(l);
+  };
+  document.addEventListener('mouseover', vorladen, { passive: true });
+  document.addEventListener('touchstart', vorladen, { passive: true });
+
   var y = document.querySelectorAll('[data-year]');
   for (var i = 0; i < y.length; i++) y[i].textContent = new Date().getFullYear();
 
